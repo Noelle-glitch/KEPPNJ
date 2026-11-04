@@ -1,59 +1,72 @@
 @extends('layouts.app')
 
-@section('title', 'Berita dan Informasi')
+@section('title', __('Berita dan Informasi'))
 
 @section('content')
 
     <section class="page-header">
         <div class="shell">
             <p class="page-breadcrumb">
-                <a href="{{ route('home') }}">Beranda</a>
+                <a href="{{ route('home') }}">{{ __('Beranda') }}</a>
                 <span aria-hidden="true">/</span>
-                <span>Berita dan Informasi</span>
+                <span>{{ __('Berita dan Informasi') }}</span>
             </p>
-            <h1 class="page-title">Berita dan Informasi</h1>
-            <p class="page-lead">
-                Arsip warta berkala Komite Etik Penelitian, diterbitkan setiap tiga bulan.
-            </p>
+            <h1 class="page-title">{{ __('Berita dan Informasi') }}</h1>
+            <p class="page-lead">{{ __('Arsip warta berkala Komite Etik Penelitian, diterbitkan setiap tiga bulan.') }}</p>
         </div>
     </section>
 
-    {{-- ===== DAFTAR EDISI WARTA ===== --}}
+    {{-- ===== SAMPUL WARTA (berdampingan) ===== --}}
     <section class="doc-section">
-        <div class="shell doc-narrow">
+        <div class="shell">
             @if (count($editions) > 0)
-                <ul class="news-list">
+                <ul class="warta-grid">
                     @foreach ($editions as $edition)
-                        <li class="news-item">
-                            <span class="news-icon">
-                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                                    <rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
-                                    <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                                </svg>
-                            </span>
-                            <div class="news-body">
-                                <h3 class="news-title">Warta PNJ</h3>
-                                <p class="news-meta">Edisi {{ $edition['period'] }}</p>
+                        @php
+                            $hasCover = !empty($edition['cover']) && file_exists(public_path('images/' . $edition['cover']));
+                            $year = \Illuminate\Support\Str::afterLast($edition['period'], ' ');
+                        @endphp
+                        <li class="warta-card">
+                            <button type="button"
+                                    class="warta-cover {{ $hasCover ? '' : 'is-empty' }}"
+                                    data-flipbook-open="{{ $edition['flipbook'] }}"
+                                    aria-label="{{ __('Baca') }} Warta PNJ {{ __($edition['period']) }}">
+
+                                @if ($hasCover)
+                                    <img src="{{ asset('images/' . $edition['cover']) }}" alt="" loading="lazy">
+                                @else
+                                    <span class="warta-placeholder">
+                                        <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true">
+                                            <rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                                            <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                        </svg>
+                                        <span>Warta PNJ</span>
+                                    </span>
+                                @endif
+
+                                <span class="warta-badge">{{ $year }}</span>
+
+                                <span class="warta-overlay">
+                                    <span>
+                                        {{ __('Baca sekarang') }}
+                                        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                                            <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
+                                                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </span>
+                            </button>
+
+                            <div class="warta-info">
+                                <h3 class="warta-title">Warta PNJ</h3>
+                                <p class="warta-period">{{ __('Edisi') }} {{ __($edition['period']) }}</p>
                             </div>
-                            <button type="button" class="news-link" data-flipbook-open="{{ $edition['flipbook'] }}">
-    Baca
-    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-        <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-</button>
-                                Baca
-                                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-                                    <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
-                                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </a>
                         </li>
                     @endforeach
                 </ul>
             @else
-                <div class="doc-card" style="text-align:center; color: var(--tinta-lembut);">
-                    Belum ada edisi warta yang ditambahkan.
+                <div class="cert-empty">
+                    <p>{{ __('Belum ada edisi warta yang ditambahkan.') }}</p>
                 </div>
             @endif
         </div>
@@ -63,14 +76,14 @@
     @if (count($relatedLinks) > 0)
         <section class="doc-section doc-section--tint">
             <div class="shell doc-narrow">
-                <p class="doc-eyebrow">Rujukan</p>
-                <h2 class="doc-heading">Link Terkait</h2>
+                <p class="doc-eyebrow">{{ __('Rujukan') }}</p>
+                <h2 class="doc-heading">{{ __('Link Terkait') }}</h2>
 
                 <ul class="related-list">
                     @foreach ($relatedLinks as $link)
                         <li>
                             <a href="{{ $link['url'] }}" target="_blank" rel="noopener">
-                                {{ $link['title'] }}
+                                {{ __($link['title']) }}
                                 <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
                                     <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor"
                                           stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -88,15 +101,27 @@
         <div class="shell doc-narrow">
             <div class="subscribe-card">
                 <div>
-                    <h2 class="subscribe-title">Langganan Warta</h2>
-                    <p class="subscribe-desc">Bergabunglah dengan mailing kami untuk tetap up to date dan mendapatkan pemberitahuan warta terbaru.</p>
+                    <h2 class="subscribe-title">{{ __('Langganan Warta') }}</h2>
+                    <p class="subscribe-desc">{{ __('Bergabunglah dengan mailing kami untuk tetap up to date dan mendapatkan pemberitahuan warta terbaru.') }}</p>
                 </div>
-                <form class="subscribe-form" action="#" method="post">
-                    <input type="email" name="email" placeholder="Alamat email Anda" required>
-                    <button type="submit">Berlangganan</button>
+                <form class="subscribe-form" action="#" method="post" onsubmit="event.preventDefault()">
+                    <input type="email" name="email" placeholder="{{ __('Alamat email Anda') }}" required>
+                    <button type="submit">{{ __('Berlangganan') }}</button>
                 </form>
             </div>
         </div>
     </section>
+
+    {{-- ===== MODAL PEMBACA FLIPBOOK ===== --}}
+    <div class="flipbook-modal" data-flipbook-modal hidden>
+        <div class="flipbook-modal-inner">
+            <button type="button" class="flipbook-close" data-flipbook-close aria-label="{{ __('Tutup') }}">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <iframe data-flipbook-frame src="" title="Warta PNJ" allowfullscreen loading="lazy"></iframe>
+        </div>
+    </div>
 
 @endsection

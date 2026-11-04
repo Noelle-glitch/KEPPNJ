@@ -1,21 +1,21 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard KEP')
+@section('title', __('Dashboard KEP'))
 
 @section('content')
 
     <section class="page-header">
         <div class="shell">
             <p class="page-breadcrumb">
-                <a href="{{ route('home') }}">Beranda</a>
+                <a href="{{ route('home') }}">{{ __('Beranda') }}</a>
                 <span aria-hidden="true">/</span>
-                <span>Tentang KEP</span>
+                <span>{{ __('Tentang KEP') }}</span>
                 <span aria-hidden="true">/</span>
-                <span>Dashboard KEP</span>
+                <span>{{ __('Dashboard KEP') }}</span>
             </p>
-            <h1 class="page-title">Dashboard KEP</h1>
+            <h1 class="page-title">{{ __('Dashboard KEP') }}</h1>
             <p class="page-lead">
-                Statistik kinerja Komite Etik Penelitian dalam memproses pengajuan kaji etik.
+                {{ __('Statistik kinerja Komite Etik Penelitian dalam memproses pengajuan kaji etik.') }}
             </p>
         </div>
     </section>
@@ -27,8 +27,8 @@
                 @foreach ($stats as $stat)
                     <li class="stat-card" data-stat-card data-count="{{ $stat['value'] }}">
                         <span class="stat-value" data-stat-value>0</span>
-                        <span class="stat-label">{{ $stat['label'] }}</span>
-                        <span class="stat-note">{{ $stat['note'] }}</span>
+                        <span class="stat-label">{{ __($stat['label']) }}</span>
+                        <span class="stat-note">{{ __($stat['note']) }}</span>
                     </li>
                 @endforeach
             </ul>
@@ -40,12 +40,12 @@
         <div class="shell dash-grid">
 
             <div class="dash-card dash-card--wide">
-                <h2 class="dash-card-title">Tren Pengajuan (12 Bulan Terakhir)</h2>
+                <h2 class="dash-card-title">{{ __('Tren Pengajuan (12 Bulan Terakhir)') }}</h2>
                 <canvas id="trendChart" height="110"></canvas>
             </div>
 
             <div class="dash-card">
-                <h2 class="dash-card-title">Berdasarkan Kategori</h2>
+                <h2 class="dash-card-title">{{ __('Berdasarkan Kategori') }}</h2>
                 <canvas id="categoryChart" height="180"></canvas>
             </div>
 
@@ -58,9 +58,9 @@
             <div class="dash-highlight">
                 <div>
                     <span class="dash-highlight-value">{{ $avgProcessDays }}</span>
-                    <span class="dash-highlight-unit">hari</span>
+                    <span class="dash-highlight-unit">{{ __('hari') }}</span>
                 </div>
-                <p>Rata-rata waktu proses pengajuan dari pengajuan hingga terbit Ethical Clearance</p>
+                <p>{{ __('Rata-rata waktu proses pengajuan dari pengajuan hingga terbit Ethical Clearance') }}</p>
             </div>
         </div>
     </section>
@@ -76,9 +76,9 @@
         new Chart(document.getElementById('trendChart'), {
             type: 'line',
             data: {
-                labels: @json($trend['labels']),
+                labels: @json(array_map(fn ($m) => __($m), $trend['labels'])),
                 datasets: [{
-                    label: 'Jumlah Pengajuan',
+                    label: @json(__('Jumlah Pengajuan')),
                     data: @json($trend['values']),
                     borderColor: '#1e3a8a',
                     backgroundColor: 'rgba(30, 58, 138, 0.08)',
@@ -101,9 +101,9 @@
         new Chart(document.getElementById('categoryChart'), {
             type: 'doughnut',
             data: {
-                labels: @json(collect($categoryBreakdown)->pluck('label')),
+                labels: @json(collect($categoryBreakdown)->pluck('label')->map(fn ($l) => __($l))->values()),
                 datasets: [{
-                    data: @json(collect($categoryBreakdown)->pluck('value')),
+                    data: @json(collect($categoryBreakdown)->pluck('value')->values()),
                     backgroundColor: ['#3a9dc0', '#1e3a8a', '#0e9f6e'],
                     borderWidth: 0,
                 }]

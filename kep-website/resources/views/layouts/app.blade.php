@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
 
@@ -32,5 +32,30 @@
 
     <script src="{{ asset('js/app.js') }}"></script>
     @stack('scripts')
+       @include('partials.chatbot')
+
+    <script src="{{ asset('js/app.js') }}"></script>
+    @stack('scripts')
+    <script>
+    console.log('theme script loaded');
+
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-theme-toggle]');
+        if (!btn) return;
+
+        console.log('theme button clicked');
+
+        var root = document.documentElement;
+        var isDark = root.getAttribute('data-theme') === 'dark';
+
+        if (isDark) {
+            root.removeAttribute('data-theme');
+            try { localStorage.setItem('theme', 'light'); } catch (err) {}
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            try { localStorage.setItem('theme', 'dark'); } catch (err) {}
+        }
+    });
+</script>
 </body>
 </html>

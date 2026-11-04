@@ -9,6 +9,7 @@ use App\Http\Controllers\HumanSurveyController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FaqController;
+use App\Http\Controllers\KepshController;
 
 
 
@@ -29,3 +30,5 @@ Route::get('/berita-dan-informasi', [NewsController::class, 'index'])->name('war
 Route::get('/dashboard-kep', [DashboardController::class, 'index'])->name('dashboard');
 
 Route::get('/qna', [FaqController::class, 'index'])->name('faq');
+
+Route::get('/komite-etik/kepsh', [KepshController::class, 'index'])->name('kepsh');

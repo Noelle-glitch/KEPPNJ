@@ -3,7 +3,7 @@
 
         <a class="brand" href="{{ route('home') }}">
             <img class="brand-logo" src="{{ asset('images/logopnj.png') }}"
-                 alt="Logo Politeknik Negeri Jakarta"
+                 alt="{{ __('Logo Politeknik Negeri Jakarta') }}"
                  onerror="this.style.display='none'">
 
             <span class="brand-text">
@@ -12,7 +12,7 @@
             </span>
         </a>
 
-        <nav class="main-nav" aria-label="Menu utama">
+       <nav class="main-nav" aria-label="{{ __('Menu utama') }}">
             <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="navMenu">
                 <span></span><span></span><span></span>
                 Menu
@@ -44,10 +44,8 @@
                                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </button>
-                    <ul class="nav-sub">
-                        <li><a href="#">{{ __('Penelitian Kesehatan (KEPK)') }}</a></li>
-                        <li><a href="#">{{ __('Hewan (KEH)') }}</a></li>
-                        <li><a href="#">{{ __('Penelitian Sosial Humaniora (KEPSH)') }}</a></li>
+                    <ul class="nav-sub">     
+                        <li><a href="{{ route('kepsh') }}">{{ __('Penelitian Sosial Humaniora (KEPSH)') }}</a></li>
                     </ul>
                 </li>
 
@@ -64,7 +62,7 @@
 
         <div class="header-actions">
 
-            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Ganti tampilan gelap/terang">
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="{{ __('Ganti tampilan gelap/terang') }}">
                 <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                     <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
                     <path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"
@@ -75,7 +73,7 @@
                 </svg>
             </button>
 
-            <div class="lang-toggle" data-lang-toggle data-active="{{ app()->getLocale() }}" role="group" aria-label="Pilih bahasa">
+            <div class="lang-toggle" data-lang-toggle data-active="{{ app()->getLocale() }}" role="group" aria-label="{{ __('Pilih bahasa') }}">
                 <span class="lang-thumb" aria-hidden="true"></span>
 
                 <a href="{{ route('lang.switch', 'en') }}" class="lang-option" aria-pressed="{{ app()->getLocale() === 'en' ? 'true' : 'false' }}">

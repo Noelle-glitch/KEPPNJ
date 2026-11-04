@@ -6,6 +6,8 @@ class FlowController extends Controller
 {
     public function index()
     {
-        return view('alur.index');
+        $flowImage = 'permohonan.png'; // Ganti dengan nama file gambar alur yang sesuai
+
+        return view('alur.index', compact('flowImage'));
     }
 }
