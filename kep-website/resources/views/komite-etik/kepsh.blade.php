@@ -7,16 +7,16 @@
     <section class="page-header">
         <div class="shell">
             <p class="page-breadcrumb">
-                <a href="{{ route('home') }}">Beranda</a>
+                <a href="{{ route('home') }}">{{ __('Beranda') }}</a>
                 <span aria-hidden="true">/</span>
-                <span>Komite Etik</span>
+                <span>{{ __('Komite Etik') }}</span>
                 <span aria-hidden="true">/</span>
                 <span>KEPSH</span>
             </p>
-            <h1 class="page-title">Komite Etik Penelitian Sosial Humaniora (KEPSH)</h1>
+            <h1 class="page-title">{{ __('Komite Etik Penelitian Sosial Humaniora (KEPSH)') }}</h1>
             <p class="page-lead">
-                Kaji etik bagi penelitian sosial humaniora yang melibatkan manusia sebagai subjek
-                penelitian di lingkungan Politeknik Negeri Jakarta.
+                {{ __('Kaji etik bagi penelitian sosial humaniora yang melibatkan manusia sebagai subjek') }}
+                {{ __('penelitian di lingkungan Politeknik Negeri Jakarta.') }}
             </p>
         </div>
     </section>
@@ -26,25 +26,25 @@
         <div class="shell doc-narrow">
             <div class="doc-prose">
                 <p>
-                    Penelitian di bidang ilmu sosial dan humaniora dalam pelaksanaannya seringkali
-                    menimbulkan berbagai masalah etika. Etika penelitian dimaknai sebagai pengertian
-                    yang mencakup dimensi-dimensi etika, hukum, sosial, dan budaya dalam setiap
-                    kegiatan ilmiah yang melibatkan manusia sebagai subjek.
+                   {{ __('Penelitian di bidang ilmu sosial dan humaniora dalam pelaksanaannya seringkali') }}
+                    {{ __('menimbulkan berbagai masalah etika. Etika penelitian dimaknai sebagai pengertian') }}
+                    {{ __('yang mencakup dimensi-dimensi etika, hukum, sosial, dan budaya dalam setiap') }}
+                    {{ __('kegiatan ilmiah yang melibatkan manusia sebagai subjek.') }}
                 </p>
                 <p>
-                    Sebagai institusi pendidikan vokasi yang terus mengembangkan budaya riset,
-                    Politeknik Negeri Jakarta (PNJ) memiliki komitmen untuk memastikan setiap
-                    penelitian yang melibatkan manusia dilakukan dengan akurasi, validitas, dan
-                    standar etik yang terjaga, sekaligus mendapat pengakuan sejawat sebidang ilmu
-                    (<em>peer review</em>) dalam bentuk kemudahan publikasi ilmiah di tingkat
-                    nasional maupun internasional.
+                    {{ __('Sebagai institusi pendidikan vokasi yang terus mengembangkan budaya riset,') }}
+                    {{ __('Politeknik Negeri Jakarta (PNJ) memiliki komitmen untuk memastikan setiap') }}
+                    {{ __('penelitian yang melibatkan manusia dilakukan dengan akurasi, validitas, dan') }}
+                    {{ __('standar etik yang terjaga, sekaligus mendapat pengakuan sejawat sebidang ilmu') }}
+                    {{ __('<em>peer review</em>) dalam bentuk kemudahan publikasi ilmiah di tingkat') }}
+                    {{ __('nasional maupun internasional.') }}
                 </p>
                 <p>
-                    Komite Etik Penelitian Sosial Humaniora (KEPSH) dibentuk sebagai bagian dari
-                    Komite Etik Penelitian PNJ, bertugas melakukan kaji etik dan memberikan
-                    persetujuan etik (<em>ethical clearance</em>) terhadap penelitian sosial
-                    humaniora yang melibatkan manusia sebagai subjek, guna menjamin perlindungan
-                    hak, martabat, dan kesejahteraan partisipan.
+                   {{ __('Komite Etik Penelitian Sosial Humaniora (KEPSH) dibentuk sebagai bagian dari') }}
+                    {{ __('Komite Etik Penelitian PNJ, bertugas melakukan kaji etik dan memberikan') }}
+                    {{ __('persetujuan etik (<em>ethical clearance</em>) terhadap penelitian sosial') }}
+                    {{ __('humaniora yang melibatkan manusia sebagai subjek, guna menjamin perlindungan') }}
+                    {{ __('hak, martabat, dan kesejahteraan partisipan.') }}
                 </p>
             </div>
         </div>
@@ -53,30 +53,29 @@
     {{-- ===== PERSYARATAN PENGAJUAN ===== --}}
     <section class="doc-section doc-section--tint">
         <div class="shell doc-narrow">
-            <p class="doc-eyebrow">Panduan Pengajuan</p>
-            <h2 class="doc-heading">Persyaratan Pengajuan</h2>
+            <p class="doc-eyebrow">{{ __('Panduan Pengajuan') }}</p>
+            <h2 class="doc-heading">{{ __('Persyaratan Pengajuan') }}</h2>
             <p class="doc-intro">
-                Pengajuan kaji etik dapat dilakukan <strong>sebelum penelitian dimulai</strong>
-                dan diajukan melalui <strong>Layanan Kaji Etik Online</strong>.
+                {{ __('Pengajuan kaji etik dapat dilakukan sebelum penelitian dimulai dan diajukan melalui Layanan Kaji Etik Online.') }}
             </p>
 
             <div class="doc-card">
-                <h3 class="doc-card-title">Dokumen dalam bentuk PDF</h3>
+                <h3 class="doc-card-title">{{ __('Dokumen dalam bentuk PDF') }}</h3>
                 <ol class="doc-checklist">
-                    <li>Surat permohonan dari Ketua Departemen/Pusat/Institusi yang ditujukan kepada Kepala Komite Etik Penelitian PNJ</li>
-                    <li>Proposal penelitian, bagi penelitian skripsi/tesis/disertasi telah disetujui oleh komisi pembimbing</li>
-                    <li>Formulir protokol penelitian</li>
-                    <li>Biodata semua peneliti</li>
-                    <li>Daftar tim peneliti beserta keahliannya</li>
-                    <li><em>Informed consent</em> (Formulir persetujuan)</li>
-                    <li>Naskah penjelasan sebelum persetujuan dari subjek penelitian</li>
-                    <li>Kuesioner/Pedoman wawancara</li>
+                    <li>{{ __('Surat permohonan dari Ketua Departemen/Pusat/Institusi yang ditujukan kepada Kepala Komite Etik Penelitian PNJ') }}</li>
+                    <li>{{ __('Proposal penelitian, bagi penelitian skripsi/tesis/disertasi telah disetujui oleh komisi pembimbing') }}</li>
+                    <li>{{ __('Formulir protokol penelitian') }}</li>
+                    <li>{{ __('Biodata semua peneliti') }}</li>
+                    <li>{{ __('Daftar tim peneliti beserta keahliannya') }}</li>
+                    <li>{{ __('Informed consent (Formulir persetujuan)') }}</li>
+                    <li>{{ __('Naskah penjelasan sebelum persetujuan dari subjek penelitian') }}</li>
+                    <li>{{ __('Kuesioner/Pedoman wawancara') }}</li>
                 </ol>
             </div>
 
             <div class="doc-download">
-                <span>Borang Pengajuan Etik</span>
-                <p>Untuk melengkapi persyaratan di atas, berikut ini dilampirkan template borang dokumen pengajuan etik KEPSH.</p>
+                <span>{{ __('Formulir Pengajuan Etik') }}</span>
+                <p>{{ __('Untuk melengkapi persyaratan di atas, berikut ini dilampirkan template Formulir dokumen pengajuan etik KEPSH.') }}</p>
                 <a class="doc-btn" href="#" target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
                         <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor"
@@ -92,20 +91,20 @@
     <section class="doc-section">
         <div class="shell doc-narrow">
             <p class="doc-eyebrow">Ketentuan</p>
-            <h2 class="doc-heading">Biaya Pengajuan Etik</h2>
+            <h2 class="doc-heading">{{ __('Biaya Pengajuan Etik') }}</h2>
 
             <div class="doc-prose">
                 <p>
-                    Berdasarkan [nomor SK Direktur/Rektor] tentang Penetapan Tarif Layanan Kaji Etik
-                    Penelitian pada Komite Etik Penelitian, Politeknik Negeri Jakarta
-                    (<a href="#" target="_blank" rel="noopener">dokumen salinan</a>).
+                   {{ __('Berdasarkan [nomor SK Direktur/Rektor] tentang Penetapan Tarif Layanan Kaji Etik') }}
+                    {{ __('Penelitian pada Komite Etik Penelitian, Politeknik Negeri Jakarta') }}
+                    (<a href="#" target="_blank" rel="noopener">{{ __('dokumen salinan') }}</a>).
                 </p>
                 <p>
-                    Pembayaran tarif layanan kaji etik penelitian dilakukan melalui transfer ke
-                    Bank [nama bank] cabang [cabang], rekening a.n. [nama rekening] q.q. KERJASAMA PNJ.
+                    {{ __('Pembayaran tarif layanan kaji etik penelitian dilakukan melalui transfer ke') }}
+                    {{ __('Bank [nama bank] cabang [cabang], rekening a.n. [nama rekening] q.q. KERJASAMA PNJ.') }}
                 </p>
                 <p class="doc-highlight">
-                    Pembayaran dilakukan setelah mendapatkan invoice pembayaran kaji etik.
+                    {{ __('Pembayaran dilakukan setelah mendapatkan invoice pembayaran kaji etik.') }}
                 </p>
             </div>
         </div>
@@ -114,15 +113,15 @@
     {{-- ===== INFORMASI LEBIH LANJUT ===== --}}
     <section class="doc-section doc-section--tint">
         <div class="shell doc-narrow">
-            <p class="doc-eyebrow">Kontak</p>
-            <h2 class="doc-heading">Informasi Lebih Lanjut</h2>
+            <p class="doc-eyebrow">{{ __('Kontak') }}</p>
+            <h2 class="doc-heading">{{ __('Informasi Lebih Lanjut') }}</h2>
 
             <div class="doc-contact-card">
-                <p><strong>Komite Etik Penelitian Sosial Humaniora (KEPSH)</strong>, Gedung [nama gedung] Lantai [nomor], Kampus PNJ Depok</p>
+                <p><strong>{{ __('Komite Etik Penelitian Sosial Humaniora (KEPSH)') }}</strong>,PNJ Depok</p>
                 <ul class="doc-contact-list">
                     <li>
-                        <span>WA Bisnis</span>
-                        <a href="https://wa.me/62xxxxxxxxxx" target="_blank" rel="noopener">+62 xxx-xxxx-xxxx</a>
+                        <span>{{ __('WA Bisnis') }}</span>
+                        <a href="https://wa.me/(021) 7270036" target="_blank" rel="noopener">+(021) 7270036</a>
                     </li>
                     <li>
                         <span>Email</span>

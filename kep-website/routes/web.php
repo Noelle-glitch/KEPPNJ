@@ -32,3 +32,11 @@ Route::get('/dashboard-kep', [DashboardController::class, 'index'])->name('dashb
 Route::get('/qna', [FaqController::class, 'index'])->name('faq');
 
 Route::get('/komite-etik/kepsh', [KepshController::class, 'index'])->name('kepsh');
+
+Route::get('/php-info-check', function () {
+    return response()->json([
+        'sapi' => PHP_SAPI,
+        'thread_safe' => PHP_ZTS,
+        'version' => PHP_VERSION,
+    ]);
+});

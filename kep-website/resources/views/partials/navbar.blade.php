@@ -50,7 +50,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('alur') }}">{{ __('Layanan Kaji Etik Online') }}</a>
+                    <a class="nav-link" href="{{ route('alur') }}">{{ __('Layanan Kaji Etik') }}</a>
                 </li>
 
                 <li class="nav-item">

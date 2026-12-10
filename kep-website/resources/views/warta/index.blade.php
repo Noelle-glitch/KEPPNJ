@@ -23,24 +23,35 @@
                 <ul class="warta-grid">
                     @foreach ($editions as $edition)
                         @php
-                            $hasCover = !empty($edition['cover']) && file_exists(public_path('images/' . $edition['cover']));
-                            $year = \Illuminate\Support\Str::afterLast($edition['period'], ' ');
+                            // Cek apakah ada cover dari Filament (Storage) atau dari folder public/images
+                            $coverUrl = null;
+                            if (!empty($edition->cover_image)) {
+                                $coverUrl = asset('storage/' . $edition->cover_image);
+                            } elseif (!empty($edition['cover']) && file_exists(public_path('images/' . $edition['cover']))) {
+                                $coverUrl = asset('images/' . $edition['cover']);
+                            }
+
+                            // Ambil data dari object Model News atau Array bawaan
+                            $title = $edition->title ?? $edition['title'] ?? 'Warta PNJ';
+                            $period = $edition->edition ?? $edition['period'] ?? '';
+                            $year = $edition->year ?? \Illuminate\Support\Str::afterLast($period, ' ');
+                            $flipbook = $edition->file_path ? asset('storage/' . $edition->file_path) : ($edition->external_link ?? $edition['flipbook'] ?? '#');
                         @endphp
                         <li class="warta-card">
                             <button type="button"
-                                    class="warta-cover {{ $hasCover ? '' : 'is-empty' }}"
-                                    data-flipbook-open="{{ $edition['flipbook'] }}"
-                                    aria-label="{{ __('Baca') }} Warta PNJ {{ __($edition['period']) }}">
+                                    class="warta-cover {{ $coverUrl ? '' : 'is-empty' }}"
+                                    data-flipbook-open="{{ $flipbook }}"
+                                    aria-label="{{ __('Baca') }} {{ $title }} {{ __($period) }}">
 
-                                @if ($hasCover)
-                                    <img src="{{ asset('images/' . $edition['cover']) }}" alt="" loading="lazy">
+                                @if ($coverUrl)
+                                    <img src="{{ $coverUrl }}" alt="{{ $title }}" loading="lazy">
                                 @else
                                     <span class="warta-placeholder">
                                         <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true">
                                             <rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
                                             <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                                         </svg>
-                                        <span>Warta PNJ</span>
+                                        <span>{{ $title }}</span>
                                     </span>
                                 @endif
 
@@ -58,8 +69,8 @@
                             </button>
 
                             <div class="warta-info">
-                                <h3 class="warta-title">Warta PNJ</h3>
-                                <p class="warta-period">{{ __('Edisi') }} {{ __($edition['period']) }}</p>
+                                <h3 class="warta-title">{{ $title }}</h3>
+                                <p class="warta-period">{{ __('Edisi') }} {{ __($period) }}</p>
                             </div>
                         </li>
                     @endforeach
@@ -73,7 +84,7 @@
     </section>
 
     {{-- ===== LINK TERKAIT ===== --}}
-    @if (count($relatedLinks) > 0)
+    @if (isset($relatedLinks) && count($relatedLinks) > 0)
         <section class="doc-section doc-section--tint">
             <div class="shell doc-narrow">
                 <p class="doc-eyebrow">{{ __('Rujukan') }}</p>
@@ -82,8 +93,8 @@
                 <ul class="related-list">
                     @foreach ($relatedLinks as $link)
                         <li>
-                            <a href="{{ $link['url'] }}" target="_blank" rel="noopener">
-                                {{ __($link['title']) }}
+                            <a href="{{ $link['url'] ?? $link->url }}" target="_blank" rel="noopener">
+                                {{ __($link['title'] ?? $link->title) }}
                                 <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
                                     <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor"
                                           stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -111,6 +122,7 @@
             </div>
         </div>
     </section>
+    
 
     {{-- ===== MODAL PEMBACA FLIPBOOK ===== --}}
     <div class="flipbook-modal" data-flipbook-modal hidden>

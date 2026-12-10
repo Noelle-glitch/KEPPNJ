@@ -7,13 +7,13 @@
     <section class="page-header">
         <div class="shell">
             <p class="page-breadcrumb">
-                <a href="{{ route('home') }}">Beranda</a>
+                <a href="{{ route('home') }}">{{ __('Beranda') }}</a>
                 <span aria-hidden="true">/</span>
-                <span>Tentang KEP</span>
+                <span>{{ __('Tentang KEP') }}</span>
                 <span aria-hidden="true">/</span>
-                <span>Sertifikat Tim KEP</span>
+                <span>{{ __('Sertifikat Tim KEP') }}</span>
             </p>
-            <h1 class="page-title">Sertifikat Tim KEP</h1>
+            <h1 class="page-title">{{ __('Sertifikat Tim KEP') }}</h1>
         </div>
     </section>
 

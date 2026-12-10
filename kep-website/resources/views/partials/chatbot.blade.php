@@ -46,7 +46,7 @@
     </div>
 </div>
 
-{{-- SCRIPT INTERAKSI DAN LOGIKA BOT (TANPA MERUSAK DESAIN ELEMEN DI ATAS) --}}
+{{-- SCRIPT INTERAKSI DAN LOGIKA BOT (DIPERBAIKI) --}}
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const fabButton = document.querySelector('[data-chat-fab]');
@@ -58,74 +58,67 @@ document.addEventListener('DOMContentLoaded', () => {
     // Array untuk menampung history chat yang dikirim ke Laravel API
     let messageHistory = [];
 
-    // 1. Toggle Buka/Tutup Panel Chat
-    fabButton.addEventListener('click', () => {
-        const isHidden = chatPanel.hasAttribute('hidden');
-        if (isHidden) {
-            chatPanel.removeAttribute('hidden');
-            fabButton.classList.add('is-active'); // Jika CSS kamu pakai class active untuk mengubah icon close
-        } else {
-            chatPanel.setAttribute('hidden', '');
-            fabButton.classList.remove('is-active');
-        }
-    });
+    // Event Handler Submit Form Pesan
+    if (chatForm && chatInput && chatBody) {
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const userText = chatInput.value.trim();
+            if (!userText) return;
 
-    // 2. Event Handler Submit Form Pesan
-    chatForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        const userText = chatInput.value.trim();
-        if (!userText) return;
+            // Kosongkan input bar
+            chatInput.value = '';
 
-        // Kosongkan input bar
-        chatInput.value = '';
+            // Tampilkan chat bubble user
+            appendMessage('user', userText);
 
-        // Tampilkan chat bubble user (Pakai design css class bawaan kamu)
-        appendMessage('user', userText);
+            // Tambah pesan user ke history
+            messageHistory.push({ role: 'user', content: userText });
 
-        // Tambah pesan user ke history
-        messageHistory.push({ role: 'user', content: userText });
+            // Tampilkan loading placeholder sementara AI berpikir
+            const loadingBubble = appendMessage('bot', '...', true);
 
-        // Tampilkan loading placeholder sementara AI berpikir
-        const loadingBubble = appendMessage('bot', '...', true);
+            try {
+                // Ambil CSRF token secara aman dari meta tag atau Blade
+                const csrfToken = '{{ csrf_token() }}';
 
-        try {
-            // Hit ke API Laravel local backend kita
-            const response = await fetch('/api/chat', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}' // Mengamankan security token Laravel
-                },
-                body: JSON.stringify({ messages: messageHistory })
-            });
+                // Hit ke API Laravel local backend kita
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+                    body: JSON.stringify({ messages: messageHistory })
+                });
 
-            const data = await response.json();
+                const data = await response.json();
 
-            // Hapus bubble loading
-            loadingBubble.remove();
+                // Hapus bubble loading
+                if (loadingBubble) loadingBubble.remove();
 
-            if (response.ok && data.reply) {
-                // Tampilkan respon dari Ollama
-                appendMessage('bot', data.reply);
-                // Masukkan respon bot ke history agar percakapan tetap nyambung (kontekstual)
-                messageHistory.push({ role: 'assistant', content: data.reply });
-            } else {
-                appendMessage('bot', 'Maaf, terjadi kendala sistem saat memproses jawaban.');
+                if (response.ok && data.reply) {
+                    // Tampilkan respon dari Qwen/Ollama
+                    appendMessage('bot', data.reply);
+                    // Masukkan respon bot ke history agar percakapan nyambung
+                    messageHistory.push({ role: 'assistant', content: data.reply });
+                } else {
+                    appendMessage('bot', data.reply || 'Maaf, terjadi kendala sistem saat memproses jawaban.');
+                }
+
+            } catch (error) {
+                if (loadingBubble) loadingBubble.remove();
+                appendMessage('bot', 'Gagal terhubung ke server Laravel. Pastikan backend server Anda berjalan.');
+                console.error('Chat error:', error);
             }
+        });
+    }
 
-        } catch (error) {
-            if (loadingBubble) loadingBubble.remove();
-            appendMessage('bot', 'Gagal terhubung ke server Laravel. Pastikan backend server Anda berjalan.');
-            console.error('Chat error:', error);
-        }
-    });
-
-    // Fungsi Helper untuk render bubble chat tanpa merusak template struktur HTML asli Anda
+    // Fungsi Helper untuk render bubble chat (Diperbaiki menggunakan chatBody, bukan body)
     function appendMessage(sender, text, isLoading = false) {
-        const bubble = document.createElement('div');
+        if (!chatBody) return;
         
-        // Menyesuaikan class bawaan desain kamu: chat-bubble--bot / chat-bubble--user
+        const bubble = document.createElement('div');
         bubble.className = `chat-bubble chat-bubble--${sender}`;
         
         if (isLoading) {

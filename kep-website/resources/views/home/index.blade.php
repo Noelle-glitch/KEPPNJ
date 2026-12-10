@@ -48,17 +48,15 @@
                 @forelse ($profile['paragraphs'] ?? [] as $paragraph)
                     <p>{{ __($paragraph) }}</p>
                 @empty
-                    <p>Tulis paragraf pertama sambutan di sini.</p>
-                    <p>Tulis paragraf kedua sambutan di sini.</p>
-                    <p>Tulis paragraf ketiga sambutan di sini.</p>
+                    <p>{{ __('Komite Etik Penelitian PNJ University adalah lembaga yang bertugas menilai dan memberikan persetujuan etik terhadap penelitian yang melibatkan manusia sebagai subjek penelitian. Kami berkomitmen untuk memastikan bahwa penelitian dilakukan dengan memperhatikan prinsip-prinsip etika dan perlindungan terhadap hak-hak subjek penelitian.') }}</p>
                 @endforelse
             </div>
 
-            <div class="signature">
-                <p>{{ __('Salam Hangat,') }}</p>
-                <p>{{ __($profile['signer_role'] ?? 'Kepala,') }}</p>
-                <p class="signature-name">{{ $profile['signer_name'] ?? 'Prof. Dr. Ir. Lorem Ipsum, M.Agr.' }}</p>
-            </div>
+<div class="signature">
+    <p>{{ __('Salam Hangat') }},</p>
+    <p>{{ __(rtrim(data_get($profile, 'signer_role', 'Kepala'), ',')) }},</p>
+    <p class="signature-name">{{ data_get($profile, 'signer_name') }}</p>
+</div>
         </div>
     </section>
 

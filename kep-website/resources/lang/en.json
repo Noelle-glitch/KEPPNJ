@@ -18,11 +18,11 @@
 "Slide berikutnya": "Next slide",
 "Foto sorotan KEP PNJ": "KEP PNJ highlight photo",
 
-"Lorem ipsum dolor sit amet (KEP) merupakan unit independen yang dibentuk berdasarkan Peraturan Majelis Wali Amanat ABC Nomor 00/XYZ-123/P/2024 dalam koordinasi Wakil Rektor III. Sebelumnya, pengelolaan etik penelitian dilaksanakan melalui dua komite, yaitu Komite Etik Penelitian yang Melibatkan Subjek A dan Komite Etik B. Kedua komite tersebut berada di bawah koordinasi Direktorat Riset dan Inovasi sampai dengan 2024.": "Lorem ipsum dolor sit amet (KEP) is an independent unit established under Board of Trustees Regulation ABC Number 00/XYZ-123/P/2024, under the coordination of the Vice Rector III. Previously, research ethics management was carried out through two committees: the Research Ethics Committee for Studies Involving Subject A and Ethics Committee B. Both committees operated under the coordination of the Directorate of Research and Innovation until 2024.",
+"Komite Etik Penelitian (KEP) Politeknik Negeri Jakarta merupakan unit independen yang bertugas menilai kelayakan etik penelitian di lingkungan PNJ. Keberadaan KEP adalah wujud komitmen PNJ untuk menjaga dan memperkuat integritas penelitian, karena integritas merupakan bentuk tanggung jawab ilmiah yang harus ditegakkan oleh setiap perguruan tinggi.": "The Research Ethics Committee (KEP) of Politeknik Negeri Jakarta is an independent unit responsible for assessing the ethical feasibility of research conducted at PNJ. Its existence reflects PNJ's commitment to safeguarding and strengthening research integrity, which is a form of scholarly responsibility that every university must uphold.",
 
-"Seiring terbentuknya Komite Etik Penelitian, lembaga memiliki struktur yang otonom dalam memproses kaji etik. Sivitas akademika, tenaga kependidikan, serta pihak terkait semakin memiliki kesadaran terhadap etika penelitian dan urgensi riset berintegritas.": "With the establishment of the Research Ethics Committee, the institution now has an autonomous structure for processing ethics reviews. The academic community, staff, and related parties are increasingly aware of research ethics and the urgency of research integrity.",
+"Dengan adanya KEP, PNJ memiliki lembaga yang secara mandiri memproses kaji etik, sehingga dosen, mahasiswa, dan tenaga kependidikan memiliki rujukan yang jelas sebelum memulai penelitian. KEP juga terus berkoordinasi dengan unit-unit terkait di PNJ untuk membangun budaya riset yang berintegritas, serta meningkatkan kualitas layanannya secara berkelanjutan.": "With KEP in place, PNJ has an institution that processes ethics reviews independently, giving lecturers, students, and staff a clear point of reference before they begin their research. KEP also continues to coordinate with related units at PNJ to build a culture of research integrity and to improve the quality of its services on an ongoing basis.",
 
-"Meningkatnya tuntutan riset yang berintegritas membuat komite selalu memperhatikan tata kelola, akuntabilitas, dan perbaikan mutu layanan. Komite menjamin perlindungan terhadap hak, martabat, dan kesejahteraan subjek manusia maupun hewan.": "The growing demand for research integrity means the committee continually attends to governance, accountability, and service quality improvement. The committee ensures the protection of the rights, dignity, and welfare of both human and animal subjects.",
+"Tuntutan akan riset yang berintegritas semakin tinggi, mulai dari perencanaan, pelaksanaan, hingga publikasi hasil penelitian. Karena itu KEP senantiasa memperhatikan tata kelola, akuntabilitas, dan perbaikan mutu layanan. Dalam menilai usulan penelitian, KEP menjamin perlindungan terhadap hak, martabat, dan kesejahteraan subjek manusia maupun hewan, serta mendorong pelaksanaan riset yang bertanggung jawab secara etis dan ilmiah.": "Demand for research integrity continues to grow, from planning and implementation to the publication of results. KEP therefore pays constant attention to governance, accountability, and continuous service improvement. In reviewing research proposals, KEP ensures the protection of the rights, dignity, and welfare of both human and animal subjects, and encourages research that is ethically and scientifically responsible.",
 
 "Salam Hangat,": "Warm regards,",
 "Kepala,": "Head,",
@@ -74,5 +74,82 @@
   "Juli - September 2022": "July - September 2022",
   "April - Juni 2022": "April - June 2022",
   "Januari - Maret 2022": "January - March 2022",
-  "Pusat Penelitian dan Pengabdian Masyarakat": "Center for Research and Community Service"
+  "Pusat Penelitian dan Pengabdian Masyarakat": "Center for Research and Community Service",
+  "Menerima Siswa Terbaik": "accepts the best students",
+  "Semarak Dies Natalis": "festive dies natalis",
+  "Tentang KEP": "About KEP",
+  "Struktur Organisasi": "Organizational Structure",
+  "Sertifikat Tim KEP": "KEP Team Certificate",
+  "Penelitian Sosial Humaniora": "Social Humanities Research",
+  "Layanan Kaji Etik": "Ethics Review Service",
+  "Berita dan Informasi": "News and Information", 
+  "Tanya Jawab": "FAQ",
+  "Pertanyaan yang paling sering diajukan seputar Komite Etik Penelitian dan proses kaji etik.": "Frequently asked questions about the Research Ethics Committee and the ethics review process.",
+  "Belum menemukan jawabannya?": " Haven't found the answer you're looking for?",
+  "Tanya Asisten KEP": "Ask the KEP Assistant",
+    "Beranda": "Home",
+    "Komite Etik": "Research Ethics Committee",
+    "Komite Etik Penelitian Sosial Humaniora (KEPSH)": "Social Humanities Research Ethics Committee (KEPSH)",
+    "Kaji etik bagi penelitian sosial humaniora yang melibatkan manusia sebagai subjek": "Ethical review for social humanities research involving humans as research subjects",
+    "penelitian di lingkungan Politeknik Negeri Jakarta.": "at Politeknik Negeri Jakarta.",
+    
+    "Penelitian di bidang ilmu sosial dan humaniora dalam pelaksanaannya seringkali": "Research in the social sciences and humanities often",
+    "menimbulkan berbagai masalah etika. Etika penelitian dimaknai sebagai pengertian": "raises various ethical concerns. Research ethics encompasses",
+    "yang mencakup dimensi-dimensi etika, hukum, sosial, dan budaya dalam setiap": "the ethical, legal, social, and cultural dimensions of every",
+    "kegiatan ilmiah yang melibatkan manusia sebagai subjek.": "scientific activity involving humans as research subjects.",
+    
+    "Sebagai institusi pendidikan vokasi yang terus mengembangkan budaya riset,": "As a vocational higher education institution committed to developing a strong research culture,",
+    "Politeknik Negeri Jakarta (PNJ) memiliki komitmen untuk memastikan setiap": "Politeknik Negeri Jakarta (PNJ) is committed to ensuring that every",
+    "penelitian yang melibatkan manusia dilakukan dengan akurasi, validitas, dan": "research activity involving human participants is conducted with accuracy, validity, and",
+    "standar etik yang terjaga, sekaligus mendapat pengakuan sejawat sebidang ilmu": "maintained ethical standards, while also receiving recognition through peer review",
+    "<em>peer review</em>) dalam bentuk kemudahan publikasi ilmiah di tingkat": "in the form of facilitating scientific publication at both",
+    "nasional maupun internasional.": "national and international levels.",
+    
+    "Komite Etik Penelitian Sosial Humaniora (KEPSH) dibentuk sebagai bagian dari": "The Social Humanities Research Ethics Committee (KEPSH) was established as part of",
+    "Komite Etik Penelitian PNJ, bertugas melakukan kaji etik dan memberikan": "the PNJ Research Ethics Committee. It is responsible for conducting ethical reviews and granting",
+    "persetujuan etik (<em>ethical clearance</em>) terhadap penelitian sosial": "ethical approval (ethical clearance) for social humanities research",
+    "humaniora yang melibatkan manusia sebagai subjek, guna menjamin perlindungan": "involving humans as research subjects, to ensure the protection of participants'",
+    "hak, martabat, dan kesejahteraan partisipan.": "rights, dignity, and well-being.",
+    
+    
+    "Surat permohonan dari Ketua Departemen/Pusat/Institusi yang ditujukan kepada Kepala Komite Etik Penelitian PNJ": "An application letter from the Head of Department/Center/Institution addressed to the Head of the PNJ Research Ethics Committee",
+    "Proposal penelitian, bagi penelitian skripsi/tesis/disertasi telah disetujui oleh komisi pembimbing": "Research proposal; for undergraduate theses, master's theses, or dissertations, approval from the supervisory committee is required",
+    "Formulir protokol penelitian": "Research protocol form",
+    "Biodata semua peneliti": "Curriculum vitae of all researchers",
+    "Daftar tim peneliti beserta keahliannya": "List of research team members and their respective areas of expertise",
+    "Informed consent (Formulir persetujuan)": "Informed consent form",
+    "Naskah penjelasan sebelum persetujuan dari subjek penelitian": "Participant information sheet",
+    "Kuesioner/Pedoman wawancara": "Questionnaire/Interview guidelines",
+    
+    "Untuk melengkapi persyaratan di atas, berikut ini dilampirkan template Formulir dokumen pengajuan etik KEPSH.": "To complete the requirements above, the KEPSH ethical review application document templates are provided below.",
+    
+    "Berdasarkan [nomor SK Direktur/Rektor] tentang Penetapan Tarif Layanan Kaji Etik": "Based on [Director's/Rector's Decree Number] concerning the Determination of Ethical Review Service Fees",
+    "Penelitian pada Komite Etik Penelitian, Politeknik Negeri Jakarta": "at the Research Ethics Committee, Politeknik Negeri Jakarta",
+    "dokumen salinan": "copy of the document",
+    
+    "Pembayaran tarif layanan kaji etik penelitian dilakukan melalui transfer ke": "Payment for research ethical review services must be made via bank transfer to",
+    "Bank [nama bank] cabang [cabang], rekening a.n. [nama rekening] q.q. KERJASAMA PNJ.": "Bank [bank name], [branch], account holder: [account name], q.q. PNJ COOPERATION.",
+    
+    "Pembayaran dilakukan setelah mendapatkan invoice pembayaran kaji etik.": "Payment must be made after receiving the ethical review payment invoice.",
+    "Biaya Pengajuan Etik": "Ethical Review Application Fee",
+    "Formulir Pengajuan Etik": "Ethical Review Application Form",
+    "Persyaratan Pengajuan": "Submission Requirements",
+    "informasi lebih lanjut": "more information",
+    "Dokumen dalam bentuk PDF": "Document in PDF format",
+    "WA Bisnis": "Business WhatsApp",
+    "Informasi Lebih Lanjut": "more information",
+    "cabang [cabang], rekening a.n. [nama rekening] q.q. KERJASAMA PNJ.": "branch [branch], account holder: [account name], q.q. PNJ COOPERATION.", 
+    "Pembayaran tarif layanan kaji etik penelitian dilakukan melalui transfer ke Bank [nama bank] cabang [cabang], rekening a.n. [nama rekening] q.q. KERJASAMA PNJ.": "Payment for research ethical review services must be made via bank transfer to Bank [bank name], [branch], account holder: [account name], q.q. PNJ COOPERATION.",
+    "Unduh Template": "Download Template",
+    "Kontak": "CONTACT",
+    "Ketentuan": "Terms and Conditions",
+    "Pengajuan kaji etik dapat dilakukan sebelum penelitian dimulai dan diajukan melalui Layanan Kaji Etik Online.": "Ethical review applications must be submitted before the research begins and through the Online Ethical Review Service.",    "Apa itu Komite Etik Penelitian (KEP)?": "What is the Research Ethics Committee (KEP)?",
+    "Siapa saja yang wajib mengajukan kaji etik?": "Who is required to submit an ethics review application?",
+    "Berapa lama proses kaji etik biasanya berlangsung?": "How long does the ethics review process usually take?",
+    "Bagaimana cara mengajukan permohonan kaji etik?": "How can I submit an ethics review application?",
+    "Apakah ada biaya untuk pengajuan kaji etik?": "Is there a fee for submitting an ethics review application?",
+    "Apa yang terjadi jika pengajuan ditolak atau perlu revisi?": "What happens if an application is rejected or requires revision?",
+    "Komite Etik Penelitian (KEP) Politeknik Negeri Jakarta (PNJ) adalah unit yang menangani pengajuan dan persetujuan etik (ethical approval) untuk kegiatan penelitian di lingkungan PNJ": "The Research Ethics Committee (KEP) of Politeknik Negeri Jakarta (PNJ) is a unit that handles the submission and approval of ethical clearance for research activities within PNJ."
+
+
 }

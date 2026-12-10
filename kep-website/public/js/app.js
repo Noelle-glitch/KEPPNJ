@@ -24,6 +24,9 @@
     var menu = document.querySelector('[data-nav-menu]');
     var toggle = document.querySelector('[data-nav-toggle]');
 
+    console.log('NAV MENU:', menu);
+    console.log('NAV TOGGLE:', toggle);
+
     function closeAll(except) {
         document.querySelectorAll('.nav-item.is-open').forEach(function (item) {
             if (item === except) return;
@@ -210,7 +213,7 @@ document.querySelectorAll('[data-slider]').forEach(function (slider) {
 
 
 /* ---------- Accordion FAQ ---------- */
-(function () {
+document.addEventListener('DOMContentLoaded', function () {
     var items = document.querySelectorAll('[data-faq-item]');
     if (items.length === 0) return;
 
@@ -235,7 +238,7 @@ document.querySelectorAll('[data-slider]').forEach(function (slider) {
             answer.style.maxHeight = isOpen ? null : answer.scrollHeight + 'px';
         });
     });
-})();
+});
 
 
 /* ---------- Chat widget: geser, buka/tutup, bot (scope KEP) ---------- */
@@ -326,81 +329,4 @@ document.querySelectorAll('[data-slider]').forEach(function (slider) {
         btn.addEventListener('click', openChat);
     });
 
-    /* --- Bot berbasis kata kunci, dibatasi ke topik KEP --- */
-    var rules = [
-        { keywords: ['halo', 'hai', 'hallo', 'hi', 'pagi', 'siang', 'sore', 'malam', 'assalamualaikum'],
-          reply: 'Halo! 👋 Saya asisten virtual KEP PNJ. Saya bisa bantu jawab pertanyaan seputar pengajuan kaji etik, biaya, syarat dokumen, dan alur proses. Ada yang bisa dibantu?' },
-        { keywords: ['apa itu kep', 'apa itu komite etik', 'kep itu apa', 'kep adalah'],
-          reply: 'KEP (Komite Etik Penelitian) adalah unit independen di PNJ yang menilai kelayakan etik penelitian sebelum dilaksanakan, demi melindungi hak dan kesejahteraan subjek penelitian (manusia maupun hewan).' },
-        { keywords: ['biaya', 'bayar', 'tarif', 'harga', 'gratis', 'berbayar'],
-          reply: 'Info biaya pengajuan kaji etik mengacu pada SK yang berlaku, rinciannya ada di halaman kategori masing-masing (Kesehatan/KEPK, Hewan/KEH, atau Sosial Humaniora/KEPSH).' },
-        { keywords: ['lama', 'berapa hari', 'berapa lama', 'proses berapa', 'kapan selesai'],
-          reply: 'Rata-rata proses kaji etik memakan waktu sekitar 14 hari kerja setelah dokumen dinyatakan lengkap.' },
-        { keywords: ['syarat', 'dokumen', 'berkas', 'persyaratan', 'yang dibutuhkan', 'apa saja yang perlu'],
-          reply: 'Persyaratan dokumen pengajuan (surat permohonan, proposal, formulir protokol, informed consent, dll) bisa dicek lengkap di halaman "Kode Etik Penelitian pada Survey Manusia" atau kategori terkait.' },
-        { keywords: ['cara mengajukan', 'cara daftar', 'cara ajukan', 'gimana cara', 'bagaimana cara', 'mau ajukan'],
-          reply: 'Pengajuan dilakukan lewat menu "Layanan Kaji Etik Online" di navbar, dengan melengkapi dokumen sesuai kategori penelitian Anda (Kesehatan, Hewan, atau Sosial Humaniora).' },
-        { keywords: ['kepk', 'kesehatan'],
-          reply: 'KEPK menangani kaji etik untuk penelitian kesehatan/klinis yang melibatkan partisipan manusia. Detailnya ada di menu Komite Etik > Penelitian Kesehatan (KEPK).' },
-        { keywords: ['keh', 'hewan'],
-          reply: 'KEH menangani kaji etik untuk penelitian yang menggunakan hewan coba, sesuai prinsip kesejahteraan hewan. Cek menu Komite Etik > Hewan (KEH).' },
-        { keywords: ['kepsh', 'sosial', 'humaniora', 'survey', 'survei'],
-          reply: 'KEPSH menangani kaji etik untuk penelitian sosial humaniora yang melibatkan manusia sebagai subjek survei/wawancara. Detailnya ada di halaman KEPSH.' },
-        { keywords: ['ditolak', 'revisi', 'tidak disetujui', 'gagal'],
-          reply: 'Kalau pengajuan perlu revisi, Anda akan menerima catatan perbaikan dari Komite Etik dan bisa mengajukan ulang setelah direvisi.' },
-        { keywords: ['struktur organisasi', 'ketua kep', 'kepala kep', 'siapa ketua'],
-          reply: 'Susunan struktur organisasi KEP PNJ bisa dilihat di menu Tentang KEP > Struktur Organisasi.' },
-        { keywords: ['sertifikat', 'pelatihan tim'],
-          reply: 'Sertifikat Tim KEP bisa dilihat di menu Tentang KEP > Sertifikat Tim KEP.' },
-        { keywords: ['cs', 'admin', 'kontak', 'hubungi', 'nomor', 'whatsapp', 'wa '],
-          reply: 'Saya asisten virtual KEP PNJ dan siap membantu pertanyaan seputar kaji etik. Untuk urusan administratif yang butuh tindak lanjut, silakan kirim email ke kep@pnj.ac.id ya 🙏' },
-        { keywords: ['terima kasih', 'makasih', 'thanks', 'oke sip'],
-          reply: 'Sama-sama! Kalau ada pertanyaan lain seputar kaji etik, silakan tanya lagi ya 😊' }
-    ];
-
-    var offTopicKeywords = [
-        'cuaca', 'resep', 'masak', 'film', 'musik', 'lagu', 'bola', 'sepak bola',
-        'presiden', 'politik', 'matematika', 'cerita', 'puisi', 'horoskop',
-        'zodiak', 'jodoh', 'crypto', 'saham'
-    ];
-
-    function getReply(message) {
-        var lower = message.toLowerCase().trim();
-
-        var isOffTopic = offTopicKeywords.some(function (k) { return lower.indexOf(k) !== -1; });
-        if (isOffTopic) {
-            return 'Maaf, saya hanya bisa membantu pertanyaan seputar Komite Etik Penelitian (KEP) PNJ, seperti pengajuan kaji etik, biaya, syarat dokumen, dan prosedur terkait 🙏';
-        }
-
-        for (var i = 0; i < rules.length; i++) {
-            var hit = rules[i].keywords.some(function (k) { return lower.indexOf(k) !== -1; });
-            if (hit) return rules[i].reply;
-        }
-
-        return 'Maaf, saya belum menangkap maksud pertanyaan Anda. Saya bisa bantu seputar pengajuan kaji etik, biaya, syarat dokumen, atau alur proses KEP. Bisa diulang dengan kata lain, atau kirim email ke kep@pnj.ac.id untuk bantuan lebih lanjut 🙏';
-    }
-
-    function addBubble(text, who) {
-        if (!body) return;
-        var el = document.createElement('div');
-        el.className = 'chat-bubble chat-bubble--' + who;
-        el.textContent = text;
-        body.appendChild(el);
-        body.scrollTop = body.scrollHeight;
-    }
-
-    if (form && input) {
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var msg = input.value.trim();
-            if (!msg) return;
-
-            addBubble(msg, 'user');
-            input.value = '';
-
-            setTimeout(function () {
-                addBubble(getReply(msg), 'bot');
-            }, 500);
-        });
-    }
 })();

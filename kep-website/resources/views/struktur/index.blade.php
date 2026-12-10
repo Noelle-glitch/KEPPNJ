@@ -7,11 +7,11 @@
     <section class="page-header">
         <div class="shell">
             <p class="page-breadcrumb">
-                <a href="{{ route('home') }}">Beranda</a>
+                <a href="{{ route('home') }}">{{ __('Beranda') }}</a>
                 <span aria-hidden="true">/</span>
-                <span>Tentang KEP</span>
+                <span>{{ __('Tentang KEP') }}</span>
                 <span aria-hidden="true">/</span>
-                <span>Struktur Organisasi</span>
+                <span>{{ __('Struktur Organisasi') }}</span>
             </p>
             <h1 class="page-title">Struktur Organisasi</h1>
             <p class="page-lead">

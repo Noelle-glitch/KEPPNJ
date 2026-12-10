@@ -28,12 +28,12 @@ class HomeController extends Controller
         $profile = [
             'title' => 'Komite Etik Penelitian PNJ University',
             'paragraphs' => [
-                'Lorem ipsum dolor sit amet (KEP) merupakan unit independen yang dibentuk berdasarkan Peraturan Majelis Wali Amanat ABC Nomor 00/XYZ-123/P/2024 dalam koordinasi Wakil Rektor III. Sebelumnya, pengelolaan etik penelitian dilaksanakan melalui dua komite, yaitu Komite Etik Penelitian yang Melibatkan Subjek A dan Komite Etik B. Kedua komite tersebut berada di bawah koordinasi Direktorat Riset dan Inovasi sampai dengan 2024.',
-                'Seiring terbentuknya Komite Etik Penelitian, lembaga memiliki struktur yang otonom dalam memproses kaji etik. Sivitas akademika, tenaga kependidikan, serta pihak terkait semakin memiliki kesadaran terhadap etika penelitian dan urgensi riset berintegritas.',
-                'Meningkatnya tuntutan riset yang berintegritas membuat komite selalu memperhatikan tata kelola, akuntabilitas, dan perbaikan mutu layanan. Komite menjamin perlindungan terhadap hak, martabat, dan kesejahteraan subjek manusia maupun hewan.',
-            ],
+    'Komite Etik Penelitian (KEP) Politeknik Negeri Jakarta merupakan unit independen yang bertugas menilai kelayakan etik penelitian di lingkungan PNJ. Keberadaan KEP adalah wujud komitmen PNJ untuk menjaga dan memperkuat integritas penelitian, karena integritas merupakan bentuk tanggung jawab ilmiah yang harus ditegakkan oleh setiap perguruan tinggi.',
+    'Dengan adanya KEP, PNJ memiliki lembaga yang secara mandiri memproses kaji etik, sehingga dosen, mahasiswa, dan tenaga kependidikan memiliki rujukan yang jelas sebelum memulai penelitian. KEP juga terus berkoordinasi dengan unit-unit terkait di PNJ untuk membangun budaya riset yang berintegritas, serta meningkatkan kualitas layanannya secara berkelanjutan.',
+    'Tuntutan akan riset yang berintegritas semakin tinggi, mulai dari perencanaan, pelaksanaan, hingga publikasi hasil penelitian. Karena itu KEP senantiasa memperhatikan tata kelola, akuntabilitas, dan perbaikan mutu layanan. Dalam menilai usulan penelitian, KEP menjamin perlindungan terhadap hak, martabat, dan kesejahteraan subjek manusia maupun hewan, serta mendorong pelaksanaan riset yang bertanggung jawab secara etis dan ilmiah.',
+],
             'signer_role' => 'Kepala,',
-            'signer_name' => 'Prof. Dr. Ir. Lorem Ipsum, M.Agr.',
+            'signer_name' => 'Prof. Dr. Dra. Ina Sukaesih, M.M., M.Hum.',
         ];
 
         /*
@@ -65,7 +65,7 @@ class HomeController extends Controller
          */
         $contact = [
             'address' => 'Jl. Prof. Dr. G.A. Siwabessy, Kampus UI, Depok 16425, Jawa Barat',
-            'phone'   => '+62 812-3456-7890',
+            'phone'   => '(021) 7270036',
             'email'   => 'kep@pnj.ac.id',
         ];
 
