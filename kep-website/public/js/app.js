@@ -67,23 +67,52 @@
 
 
 /* ---------- Tema terang / gelap ---------- */
-document.addEventListener('DOMContentLoaded', function () {
+(function () {
+    var root = document.documentElement;
     var btn = document.querySelector('[data-theme-toggle]');
+
     if (!btn) return;
 
-    btn.addEventListener('click', function () {
-        var root = document.documentElement;
-        var isDark = root.getAttribute('data-theme') === 'dark';
+    // Terapkan tema awal
+    var savedTheme = null;
 
-        if (isDark) {
-            root.removeAttribute('data-theme');
-            try { localStorage.setItem('theme', 'light'); } catch (e) {}
-        } else {
-            root.setAttribute('data-theme', 'dark');
-            try { localStorage.setItem('theme', 'dark'); } catch (e) {}
+    try {
+        savedTheme = localStorage.getItem('theme');
+    } catch (e) {
+        console.warn('Tidak dapat membaca preferensi tema.');
+    }
+
+    var initialTheme = savedTheme === 'dark' || savedTheme === 'light'
+        ? savedTheme
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light');
+
+    applyTheme(initialTheme);
+
+    function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+
+        btn.setAttribute(
+            'aria-pressed',
+            theme === 'dark' ? 'true' : 'false'
+        );
+
+        try {
+            localStorage.setItem('theme', theme);
+        } catch (e) {
+            console.warn('Tidak dapat menyimpan preferensi tema.');
         }
+    }
+
+    // Satu-satunya event listener tombol tema
+    btn.addEventListener('click', function () {
+        var currentTheme = root.getAttribute('data-theme');
+        var nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+        applyTheme(nextTheme);
     });
-});
+})();
 
 /* ---------- Slider hero: panah, titik, sentuh, autoplay ---------- */
 document.querySelectorAll('[data-slider]').forEach(function (slider) {

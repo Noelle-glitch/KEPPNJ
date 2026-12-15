@@ -107,7 +107,8 @@
         </section>
     @endif
 
-    {{-- ===== LANGGANAN ===== --}}
+    {{-- 
+    Fitur Langganan belum di pakai bgt
     <section class="doc-section">
         <div class="shell doc-narrow">
             <div class="subscribe-card">
@@ -121,7 +122,8 @@
                 </form>
             </div>
         </div>
-    </section>
+    </section>--}}
+    
     
 
     {{-- ===== MODAL PEMBACA FLIPBOOK ===== --}}

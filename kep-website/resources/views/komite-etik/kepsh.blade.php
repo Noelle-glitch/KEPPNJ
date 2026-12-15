@@ -81,7 +81,7 @@
                         <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor"
                               stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
-                    Unduh Template
+                    {{ __('Unduh Template') }}
                 </a>
             </div>
         </div>

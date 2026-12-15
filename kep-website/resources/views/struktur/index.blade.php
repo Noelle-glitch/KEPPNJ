@@ -13,9 +13,9 @@
                 <span aria-hidden="true">/</span>
                 <span>{{ __('Struktur Organisasi') }}</span>
             </p>
-            <h1 class="page-title">Struktur Organisasi</h1>
+            <h1 class="page-title">{{ __('Struktur Organisasi') }}</h1>
             <p class="page-lead">
-                Susunan organisasi Komite Etik Penelitian Politeknik Negeri Jakarta.
+                {{ __('Susunan organisasi Komite Etik Penelitian Politeknik Negeri Jakarta.') }}
             </p>
         </div>
     </section>

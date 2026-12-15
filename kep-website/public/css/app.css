@@ -298,9 +298,14 @@ button, input, a { touch-action: manipulation; }
 
 .theme-toggle svg { grid-area: 1 / 1; }
 
-.icon-moon { display: none; }
-:root[data-theme="dark"] .icon-sun  { display: none; }
-:root[data-theme="dark"] .icon-moon { display: block; }
+/* Default (Light Mode): tampilkan bulan, sembunyikan matahari */
+:root[data-theme="light"] .icon-moon { display: block; }
+:root[data-theme="light"] .icon-sun  { display: none; }
+
+/* Saat Dark Mode aktif: sembunyikan bulan, tampilkan matahari */
+:root[data-theme="dark"] .icon-moon { display: none; }
+:root[data-theme="dark"] .icon-sun  { display: block; }
+
 
 .lang-toggle {
     position: relative;
@@ -1921,7 +1926,6 @@ button, input, a { touch-action: manipulation; }
     }
     .brand-place { font-size: 10px; gap: 5px; }
 
-    .theme-toggle { width: 36px; height: 36px; }
     .lang-option { padding: 6px 10px; font-size: 12px; gap: 4px; }
 
     .stat-grid { grid-template-columns: 1fr; }

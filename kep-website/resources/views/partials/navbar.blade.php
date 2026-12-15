@@ -62,7 +62,7 @@
 
         <div class="header-actions">
 
-            <button type="button" class="theme-toggle" data-theme-toggle aria-label="{{ __('Ganti tampilan gelap/terang') }}">
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="{{ __('Ganti tampilan gelap/terang') }} " aria-pressed="false">
                 <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                     <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
                     <path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"
