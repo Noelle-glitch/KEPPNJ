@@ -158,7 +158,7 @@
                     </span>
 
                     <h2 class="flow-card-title">
-                        {{ __('Formulir Etik') }}
+                        {{ __(' Formulir Etik') }}
                     </h2>
 
                     <p class="flow-card-desc">
@@ -173,6 +173,31 @@
                     >
                         {{ __('Isi Formulir') }} ↗
                     </a>
+                </div>
+
+                {{-- Kartu: Instrumen Kuesioner --}}
+<div class="flow-card flow-card-dark flow-card-survey">
+    <span class="flow-card-eyebrow">
+        {{ __('03 / Instrumen Kuesioner') }}
+    </span>
+
+    <h2 class="flow-card-title">
+        {{ __('Survei Penelitian') }}
+    </h2>
+
+    <p class="flow-card-desc">
+        {{ __('Lengkapi formulir instrumen penelitian melalui Google Forms menggunakan WiFi PNJ.') }}
+    </p>
+
+    <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSc0tdZHqGIp82Ee1UO64fbyXLeu8_B1xJ-3-E_NoPfzQyY0Zg/viewform?pli=1"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flow-card-btn flow-btn-secondary"
+    >
+        {{ __('Isi Formulir') }} ↗
+    </a>
+</div>
                 </div>
 
             </div>

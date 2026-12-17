@@ -41,11 +41,10 @@ class AdminPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
-
+            ])
+            ->middleware([
                 EnsureCampusNetwork::class,
             ], isPersistent: true)
-
-            // Autentikasi pengguna
             ->authMiddleware([
                 Authenticate::class,
             ], isPersistent: true)

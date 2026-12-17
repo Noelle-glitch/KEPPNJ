@@ -2292,3 +2292,33 @@ button, input, a { touch-action: manipulation; }
         flex: none;
     }
 }
+.flow-card-survey {
+    background: #29c8ec;
+    color: #f4f4f4;
+
+    /* Posisi di tengah */
+    grid-column: 1 / -1;
+    justify-self: center;
+
+    /* Ukuran kartu */
+    width: 100%;
+    max-width: 520px;
+
+    /* Perataan konten */
+    text-align: center;
+    align-items: center;
+
+    border: 1px solid #2a5762;
+}
+
+.flow-card-survey .flow-card-title {
+    color: #ffffff;
+}
+
+.flow-card-survey .flow-card-desc {
+    color: #ffffff;
+}
+
+.flow-card-survey .flow-card-eyebrow {
+    color: #cff5ff;
+}
